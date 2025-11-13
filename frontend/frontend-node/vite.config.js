@@ -7,7 +7,7 @@ export default defineConfig({
      server: {
     proxy: {
       '/api': 'http://localhost:8000',
-      '/auth':'http://localhost:3000',
+      '/auth': process.env.VITE_BACKEND_URL || 'http://localhost:3000',
     },
   },
  
