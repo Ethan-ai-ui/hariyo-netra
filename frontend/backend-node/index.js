@@ -6,8 +6,14 @@ import fs from 'node:fs'
 import CompanydataRoute from './routes/CompanyData.js'
 import path from 'node:path'
 const app = express()
-app.use(cors())
-const port = 3000
+// Allow configuring allowed frontend origin and port via environment variables
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || '*',
+    credentials: true,
+  })
+)
+const port = process.env.PORT || 3000
 
 app.use(express.json()) 
 
@@ -66,4 +72,4 @@ app.use(express.json());
 
 app.use("/auth/companydata", CompanydataRoute);
 
-app.listen(3000, () => console.log("Server running on port 3000"));
+app.listen(port, () => console.log(`Server running on port ${port}`));

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Papa from 'papaparse';
 import { useCsvData } from '../context/CsvContext';
+import { API_BASE } from '../utils/api';
 
 export default function CsvUpload() {
   const [file, setFile] = useState(null);
@@ -16,14 +17,14 @@ export default function CsvUpload() {
         const json = results.data;
 
         // API lai data pathako
-        await fetch('/auth/companydata', {
+        await fetch(`${API_BASE}/auth/companydata`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(json),
         });
 
         // API bata data taneko
-        const res = await fetch('/auth/companydata');
+        const res = await fetch(`${API_BASE}/auth/companydata`);
         const finalData = await res.json();
         setCsvData(finalData); 
         localStorage.setItem("csvData", JSON.stringify(finalData));

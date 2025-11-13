@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 import { useApp } from '../context/AppContext'
+import { API_BASE } from '../utils/api'
 
 export default function Signup() {
 
@@ -26,7 +27,7 @@ const handleChange = (e) => {
   const handleSubmit = async(e)=>{
     e.preventDefault()
     try{
-      const res = await axios.post('/auth/signup', formData)
+  const res = await axios.post(`${API_BASE}/auth/signup`, formData)
       const newUser = res.data.user
       setUser(newUser)
       localStorage.setItem('user',JSON.stringify(newUser))

@@ -1,5 +1,6 @@
 import {createContext, useContext, useState, useEffect} from 'react'
 import axios from 'axios';
+import { API_BASE } from '../utils/api';
 
 const AppContext = createContext();
 
@@ -12,7 +13,7 @@ const AppContext = createContext();
 
   const login = async (email, password) => {
     try {
-      const res = await axios.get('/auth/users')
+  const res = await axios.get(`${API_BASE}/auth/users`)
       const users = res.data
       console.log("Users from API:", res.data)
       const foundUser = users.find(
